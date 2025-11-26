@@ -1,0 +1,254 @@
+/* -----------------------------
+   GLOBAL STYLES
+--------------------------------*/
+body {
+    margin: 0;
+    padding: 40px 0;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #ebdfd2;
+    color: #3b2314;
+}
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: auto;
+    background: #fbf4ec;
+    padding: 40px;
+    border-radius: 22px;
+    box-shadow: 0 12px 30px rgba(59, 35, 20, 0.18);
+}
+
+h1 {
+    font-size: 42px;
+    color: #6f3f24;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+h2, h3 {
+    color: #825234;
+}
+
+a {
+    color: #8e4d21;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.brand {
+    font-size: 56px;
+    font-weight: 800;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: #583016;
+    margin-bottom: 20px;
+    display: inline-block;
+    padding: 10px 26px;
+    border-radius: 999px;
+    background: linear-gradient(120deg, #f3e0cf, #e1c1a0);
+    box-shadow: inset 0 0 0 2px rgba(88,48,22,0.08);
+}
+
+.upload-card {
+    background: #f3e0cf;
+    border: 2px dashed #c39879;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.upload-card:hover {
+    border-color: #ab7a56;
+    background: #ead3bd;
+}
+
+input[type="file"] {
+    font-size: 16px;
+    margin: 20px 0;
+}
+
+button {
+    background: #704225;
+    color: white;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 4px 15px rgba(112, 66, 37, 0.4);
+}
+
+button:hover {
+    background: #5b3218;
+}
+
+.btn-light {
+    background: #d3b79e;
+    color: #3f2616;
+    box-shadow: none;
+}
+
+.btn-light:hover {
+    background: #c3a488;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+    background: #f7ecdf;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+th {
+    background: #e7ccb2;
+    padding: 14px;
+    text-align: left;
+    font-size: 15px;
+    color: #482812;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #d8b89c;
+    font-size: 15px;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+input[type="number"] {
+    width: 70px;
+    padding: 6px 8px;
+    border-radius: 10px;
+    border: 1px solid #c29b7f;
+    font-size: 15px;
+    background: #fbf0e4;
+}
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+}
+
+.right {
+    text-align: right;
+}
+
+.note {
+    background: #eacfa8;
+    border: 1px solid #c9a87e;
+    padding: 12px 18px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    color: #4b2e17;
+}
+
+.footer-link {
+    margin-left: 15px;
+    font-size: 15px;
+    color: #704225;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #cda982;
+    margin: 40px 0;
+}
+
+.button-link {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 16px;
+    background: #704225;
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(112, 66, 37, 0.25);
+}
+
+.button-link:hover {
+    background: #5b3218;
+}
+
+.receipts-list {
+    margin-left: 40px;
+}
+
+.header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.hero-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 60px 20px;
+}
+
+.hero-card {
+    text-align: center;
+    padding: 90px 80px;
+    max-width: 1200px;
+    width: 100%;
+    border-radius: 40px;
+    box-shadow: 0 30px 80px rgba(58, 35, 20, 0.18);
+}
+
+.hero-card form {
+    margin-top: 40px;
+    display: inline-flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.hero-card input[type="text"] {
+    min-width: 320px;
+    padding: 14px 18px;
+    border-radius: 16px;
+    border: 1px solid #cda982;
+    font-size: 18px;
+    background: #fef9f4;
+    color: #3b2314;
+}
+
+.split-layout {
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.split-left {
+    flex: 3;
+    min-width: 300px;
+}
+
+.split-right {
+    flex: 2;
+    min-width: 260px;
+}
+
+.breakdown-card {
+    background: #f2e1ce;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: inset 0 0 0 1px #cda982;
+    position: sticky;
+    top: 30px;
+}
+

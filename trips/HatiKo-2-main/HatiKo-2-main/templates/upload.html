@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>HatiKo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+    <h1>HatiKo</h1>
+    <p>Upload your receipt below to extract items:</p>
+
+    <div class="upload-card">
+        <form action="/trip/{{ trip_id }}/upload" method="post" enctype="multipart/form-data">
+            <p style="margin-bottom:12px; color:#7a8aa5;">Choose your receipt image:</p>
+            <input type="file" name="file" accept="image/*" required><br>
+            <button type="submit">Upload & Extract</button>
+        </form>
+    </div>
+</div>
+
+<!-- FIXED LINK -->
+<div style="margin-top: 20px;">
+    <a href="/trip/{{ trip_id }}/combined" class="button-link">
+        View All Receipts for This Trip
+    </a>
+</div>
+
+{% if receipts %}
+    <h3>Uploaded Receipts:</h3>
+    <ul>
+    {% for r in receipts %}
+        <li>
+            <a href="/trip/{{ trip_id }}/receipt/{{ r }}">
+                {{ r }}
+            </a>
+        </li>
+    {% endfor %}
+    </ul>
+{% endif %}
+
+</body>
+</html>

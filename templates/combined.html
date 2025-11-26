@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>All Receipts</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+
+    <h1>All Receipts for {{ trip_name }}</h1>
+
+    <div class="split-layout">
+        <div class="split-left">
+            <form action="/compute" method="post">
+                <input type="hidden" name="origin" value="combined">
+                <input type="hidden" name="trip_id" value="{{ trip_id }}">
+
+                {% set ns = namespace(idx=0) %}
+
+                {% for block in grouped %}
+                    <h2>{{ block.filename }}</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Pick</th>
+                                <th>Item</th>
+                                <th class="right">Price</th>
+                                <th>Split among</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        {% for it in block["items"] %}
+                            <tr>
+                                <td>
+                                    <input type="checkbox"
+                                           name="pick"
+                                           value="{{ ns.idx }}"
+                                           {% if selected and (ns.idx|string) in selected %}checked{% endif %}>
+                                </td>
+                                <td>{{ it.name }}</td>
+                                <td class="right">{{ "%.2f"|format(it.price) }}</td>
+                                <td>
+                                    <input type="number"
+                                           name="split_{{ ns.idx }}"
+                                           value="1" min="1">
+                                </td>
+                                <input type="hidden" name="name_{{ ns.idx }}" value="{{ it.name }}">
+                                <input type="hidden" name="price_{{ ns.idx }}" value="{{ it.price }}">
+                            </tr>
+                            {% set ns.idx = ns.idx + 1 %}
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                {% endfor %}
+
+                <input type="hidden" name="total_rows" value="{{ ns.idx }}">
+
+                <button type="submit">Compute My Total</button>
+                <a href="/trip/{{ trip_id }}" class="footer-link">Back to Upload</a>
+            </form>
+        </div>
+
+        <div class="split-right breakdown-card">
+            <h2>Your Breakdown</h2>
+            {% if breakdown %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th class="right">Item Price</th>
+                            <th>Split</th>
+                            <th class="right">Your Share</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in breakdown %}
+                        <tr>
+                            <td>{{ row.name }}</td>
+                            <td class="right">{{ "%.2f"|format(row.price) }}</td>
+                            <td>{{ row.n }}</td>
+                            <td class="right"><strong>{{ "%.2f"|format(row.share) }}</strong></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <h3>Total You Pay: {{ "%.2f"|format(total) }}</h3>
+            {% else %}
+                <p>Select items on the left to see your total.</p>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Combined Receipt View</title>
+</head>
+<body>
+
+<h1>All Receipts for {{ trip_name }}</h1>
+
+<form action="/compute" method="POST">
+
+    <!-- tells compute() this came from combined page -->
+    <input type="hidden" name="origin" value="combined">
+    <input type="hidden" name="trip_id" value="{{ trip_id }}">
+
+    {% set global_index = 0 %}
+
+    {% for block in grouped %}
+        <h2>{{ block.filename }}</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Pick</th>
+                    <th>Item</th>
+                    <th>Price</th>
+                    <th>Split among</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for it in block["items"] %}
+                <tr>
+
+                    <!-- checkbox -->
+                    <td>
+                        <input type="checkbox" name="pick" value="{{ global_index }}">
+                    </td>
+
+                    <!-- item -->
+                    <td>{{ it.name }}</td>
+
+                    <!-- price -->
+                    <td>{{ "%.2f"|format(it.price) }}</td>
+
+                    <!-- split -->
+                    <td>
+                        <input type="number"
+                               name="split_{{ global_index }}"
+                               value="1" min="1">
+                    </td>
+
+                    <!-- hidden fields -->
+                    <input type="hidden" name="name_{{ global_index }}" value="{{ it.name }}">
+                    <input type="hidden" name="price_{{ global_index }}" value="{{ it.price }}">
+
+                </tr>
+
+                {% set global_index = global_index + 1 %}
+            {% endfor %}
+            </tbody>
+        </table>
+
+        <br>
+    {% endfor %}
+
+    <!-- total rows to let compute() know how many to read -->
+    <input type="hidden" name="total_rows" value="{{ global_index }}">
+
+    <button type="submit">Compute My Total</button>
+</form>
+
+<br>
+<a href="/trip/{{ trip_id }}">Back to Upload</a>
+
+<!-- breakdown display -->
+{% if breakdown %}
+<hr>
+<h2>Your Breakdown</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Item</th>
+            <th>Item Price</th>
+            <th>Split</th>
+            <th>Your Share</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in breakdown %}
+        <tr>
+            <td>{{ row.name }}</td>
+            <td>{{ "%.2f"|format(row.price) }}</td>
+            <td>{{ row.n }}</td>
+            <td><strong>{{ "%.2f"|format(row.share) }}</strong></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h3>Total You Pay: {{ "%.2f"|format(total) }}</h3>
+{% endif %}
+
+</body>
+</html>

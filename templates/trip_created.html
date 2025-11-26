@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Outing Created</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Outing Created!</h1>
+    <p><strong>Name:</strong> {{ trip_name }}</p>
+
+    <div class="note">
+        Share this link with friends so they can upload receipts:
+        <input value="http://localhost:5000/trip/{{ trip_id }}" style="width: 100%; margin-top:10px;" readonly>
+    </div>
+
+    <a href="/trip/{{ trip_id }}" class="footer-link">Go to Outing Page</a>
+</div>
+</body>
+</html>

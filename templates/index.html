@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Outing – HatiKo</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="hero-page">
+<div class="container hero-card">
+  <p class="brand">HatiKo</p>
+  <h1>Create an Outing</h1>
+
+  <form action="/create_trip" method="POST">
+      <input type="text" name="trip_name" placeholder="Outing Name (e.g., Boracay Trip)" required>
+      <button type="submit">Create Outing</button>
+  </form>
+</div>
+</body>
+</html>
